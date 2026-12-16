@@ -1,513 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aryan Mandhare | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aryan Mandhare — Full Stack Developer specializing in MERN, modern web applications and AI integrations. Explore projects, skills and contact information.">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Aryan Mandhare — Full Stack Developer</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" async></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- Custom cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-trail" id="cursorTrail"></div>
-
-  <!-- Three.js canvas -->
-  <canvas id="bg-canvas"></canvas>
-
-  <!-- Overlays -->
-  <div class="scanlines"></div>
-  <div class="noise"></div>
-
-  <!-- Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="logo">AM<span>_</span></div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Aryan Mandhare — home">
+        <span class="brand-mark">am<span>.</span></span>
+        <span class="brand-name">Aryan<br>Mandhare</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="#home" class="active" aria-current="location">Home</a>
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="JV_s_Resume_Template.pdf" target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <!-- Floating data labels -->
-    <div class="data-point" style="top:20%;left:8%;animation-delay:0s">SYS.STATUS: ONLINE</div>
-    <div class="data-point" style="top:75%;left:5%;animation-delay:2s">STACK: MERN + AI</div>
-    <div class="data-point" style="top:30%;right:5%;animation-delay:1s">NODE: 18.x</div>
-    <div class="data-point" style="top:80%;right:8%;animation-delay:3s">LATENCY: 0ms</div>
-
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="hero-prefix">INITIALIZING PORTFOLIO v2.0</div>
-        <div class="hero-name">
-          <span class="first">ARYAN</span>
-          <span class="last glitch-wrap" data-text="MANDHARE">MANDHARE</span>
-        </div>
-        <div class="hero-role">
-          <span>Full Stack Dev</span>
-          <span class="sep">◈</span>
-          <span id="typing"></span>
-        </div>
-        <p class="hero-desc">
-          Building modern, scalable web applications — from pixel-perfect frontends to robust backend systems. Specializing in MERN stack and AI integrations.
-        </p>
-        <div class="hero-btns">
-          <a href="JV_s_Resume_Template.pdf" target="_blank" class="btn-holo"><span>[ VIEW RESUME ]</span></a>
-          <a href="#projects" class="btn-ghost-holo">Explore Projects ↓</a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-holo">
-            <span class="stat-num">4+</span>
-            <span class="stat-lbl">Projects</span>
+  <main id="main">
+    <section class="hero shell" id="home" aria-labelledby="hero-heading">
+      <div class="hero-panel">
+        <div class="hero-text">
+          <div class="availability"><span class="status-dot"></span> Available for opportunities</div>
+          <div class="hero-intro">Hey, I’m</div>
+          <h1 id="hero-heading">Aryan<br><span>Mandhare.</span></h1>
+          <div class="role-line"><span class="role-mark"></span> <span id="typing">Full Stack Developer</span><span class="role-cursor" aria-hidden="true"></span></div>
+          <p>I turn ideas into intuitive, scalable digital products — building modern web experiences with MERN and AI.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="button outlined" href="JV_s_Resume_Template.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="stat-holo">
-            <span class="stat-num">MERN</span>
-            <span class="stat-lbl">Stack</span>
-          </div>
-          <div class="stat-holo">
-            <span class="stat-num">AI</span>
-            <span class="stat-lbl">Integrated</span>
+          <div class="hero-socials">
+            <a href="https://github.com/gituser-30" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+            <a href="https://www.linkedin.com/in/aryan-mandhare-207014380" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+            <a href="mailto:aryanmandhare30@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Email me</span></a>
           </div>
         </div>
+        <div class="hero-visual">
+          <div class="portrait-stage">
+            <div class="portrait-orbit" aria-hidden="true"></div>
+            <div class="portrait-outline" aria-hidden="true"></div>
+            <div class="portrait-frame">
+              <img src="assets/portrait.webp" width="864" height="1184" alt="Portrait of Aryan Mandhare" fetchpriority="high">
+            </div>
+            <div class="photo-label"><span class="code-mark" aria-hidden="true">&lt;/&gt;</span><span><strong>Web × AI</strong><small>Full stack engineering</small></span></div>
+            <div class="location-label"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Based in India</div>
+            <div class="portrait-sparkle" aria-hidden="true">✳</div>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <div><strong>06</strong><span>Featured projects</span></div>
+          <div><strong>MERN</strong><span>Core stack</span></div>
+          <div><strong>AI + Web</strong><span>Development focus</span></div>
+          <a href="#projects" class="scroll-link">Scroll to explore <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
+    </section>
 
-      <div class="hero-orb">
-        <div class="orb-ring"></div>
-        <div class="orb-ring"></div>
-        <div class="orb-ring"></div>
-        <img src="Gemini_Generated_Image_z1it3wz1it3wz1it.png" alt="Aryan Mandhare" class="hero-photo" />
-        <div class="orb-tag">AVAILABLE FOR WORK</div>
+    <section class="section shell projects" id="projects" aria-labelledby="projects-heading">
+      <div class="section-top reveal">
+        <div><div class="section-kicker"><span></span> Selected work</div><h2 id="projects-heading">Projects built<br>with <em>purpose.</em></h2></div>
+        <p>A collection of full-stack applications and AI-powered tools that bring practical ideas to life.</p>
       </div>
-    </div>
-  </section>
+      <div class="filter-row reveal">
+        <div aria-label="Filter projects" role="group" class="filters">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">All projects <span>06</span></button>
+          <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI applications</button>
+          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web applications</button>
+        </div>
+        <a class="text-link" href="https://github.com/gituser-30" target="_blank" rel="noopener noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="sr-only" id="project-count" aria-live="polite">6 projects shown</p>
+      <div class="project-grid">
+        <article class="project-card reveal" data-category="ai" style="--i:0">
+          <div class="project-image"><div class="browser-chrome" aria-hidden="true"><span></span><span></span><span></span><div></div></div>
+            <img src="assets/evalyze.webp" alt="EvalyzeAI application screenshot" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-category"><span></span>AI applications</div>
+            <h3>EvalyzeAI</h3>
+            <p>An AI-powered exam platform with LLM question generation, OCR-based handwritten answer evaluation, and performance dashboards.</p>
+            <div class="tags"><span>React</span><span>FastAPI</span><span>MongoDB</span><span>Express</span><span>Groq API</span><span>OCR</span><span>Google OAuth</span></div>
+            <div class="project-links"><a class="project-link solid" href="https://ai-paper-client.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/gituser-30/ai-paper-checking-bot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code <span class="sr-only">for EvalyzeAI</span><span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="ai" style="--i:1">
+          <div class="project-image"><div class="browser-chrome" aria-hidden="true"><span></span><span></span><span></span><div></div></div>
+            <img src="assets/docverify.webp" alt="DocVerify AI application screenshot" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-category"><span></span>AI applications</div>
+            <h3>DocVerify AI</h3>
+            <p>A document verification tool that analyzes identity documents for suspicious features using multimodal LLMs and fast Groq-powered inference.</p>
+            <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>Groq API</span><span>LLaMA Vision</span><span>Sharp</span><span>Multer</span></div>
+            <div class="project-links"><a class="project-link" href="https://github.com/gituser-30/DocVerify-AI" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code <span class="sr-only">for DocVerify AI</span><span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="ai" style="--i:0">
+          <div class="project-image"><div class="browser-chrome" aria-hidden="true"><span></span><span></span><span></span><div></div></div>
+            <img src="assets/rewind.webp" alt="Rewind AI application screenshot" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-category"><span></span>AI applications</div>
+            <h3>Rewind AI</h3>
+            <p>A full-stack AI video chat app. Upload videos or paste links, then ask questions using Whisper transcription and vector embeddings.</p>
+            <div class="tags"><span>React</span><span>FastAPI</span><span>MongoDB</span><span>Whisper</span><span>Python</span></div>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="about-inner">
-      <div>
-        <div class="section-header reveal-left">
-          <div class="section-tag">about me</div>
-          <h2 class="section-title">WHO I AM</h2>
-          <span class="title-line"></span>
-        </div>
-        <div class="about-text reveal-left reveal-delay-1">
-          <p>I'm <strong>Aryan Mandhare</strong>, a passionate Full Stack Developer who loves building things for the web — from slick UIs to scalable backends.</p>
-          <p>My primary stack is <strong>MERN</strong>, and I also work with <strong>PHP & MySQL</strong> for backend systems. I'm drawn to projects that blend creativity with engineering.</p>
-          <p>Currently focused on mastering <strong>AI integrations</strong> and building products that solve real problems.</p>
-          <a href="JV_s_Resume_Template.pdf" target="_blank" class="btn-holo" style="margin-top:28px;display:inline-block"><span>[ DOWNLOAD RESUME ]</span></a>
-        </div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="web" style="--i:1">
+          <div class="project-image"><div class="browser-chrome" aria-hidden="true"><span></span><span></span><span></span><div></div></div>
+            <img src="assets/chat.webp" alt="Real-Time Chat Application application screenshot" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-category"><span></span>Web applications</div>
+            <h3>Real-Time Chat Application</h3>
+            <p>A scalable messaging application with user authentication and live communication across multiple users.</p>
+            <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.IO</span></div>
+            <div class="project-links"><a class="project-link" href="https://github.com/gituser-30/Chatapplication" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code <span class="sr-only">for Real-Time Chat Application</span><span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="web" style="--i:0">
+          <div class="project-image"><div class="browser-chrome" aria-hidden="true"><span></span><span></span><span></span><div></div></div>
+            <img src="assets/scholar.webp" alt="DBATU Scholar Hub application screenshot" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-category"><span></span>Web applications</div>
+            <h3>DBATU Scholar Hub</h3>
+            <p>A role-based academic portal for notes, assignments and announcements, with admin and student dashboards.</p>
+            <div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Cloudinary</span></div>
+            <div class="project-links"><a class="project-link solid" href="https://dbatuscholarhub.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/gituser-30/Resource-Allocator-project" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code <span class="sr-only">for DBATU Scholar Hub</span><span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-category="ai" style="--i:1">
+          <div class="project-image"><div class="browser-chrome" aria-hidden="true"><span></span><span></span><span></span><div></div></div>
+            <img src="assets/assistant.webp" alt="AI Virtual Assistant application screenshot" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-category"><span></span>AI applications</div>
+            <h3>AI Virtual Assistant</h3>
+            <p>A voice-command AI assistant combining speech recognition with integrated AI APIs for real-time responses.</p>
+            <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>AI APIs</span></div>
+            <div class="project-links"><a class="project-link" href="https://github.com/gituser-30/Virtual-Assistant" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Source code <span class="sr-only">for AI Virtual Assistant</span><span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
       </div>
-      <div class="info-grid reveal reveal-delay-1">
-        <div class="info-tile">
-          <span class="tile-icon">👤</span>
-          <div class="tile-label">Name</div>
-          <div class="tile-val">Aryan Mandhare</div>
-        </div>
-        <div class="info-tile">
-          <span class="tile-icon">📧</span>
-          <div class="tile-label">Email</div>
-          <a href="mailto:aryanmandhare30@gmail.com" class="tile-link">aryanmandhare30@gmail.com</a>
-        </div>
-        <div class="info-tile">
-          <span class="tile-icon">📍</span>
-          <div class="tile-label">Location</div>
-          <div class="tile-val">India</div>
-        </div>
-        <div class="info-tile">
-          <span class="tile-icon">🟢</span>
-          <div class="tile-label">Status</div>
-          <div class="tile-val">Open to work</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SKILLS -->
-  <section class="skills" id="skills">
-    <div class="skills-inner">
-      <div class="section-header reveal">
-        <div class="section-tag">tech stack</div>
-        <h2 class="section-title">WHAT I WORK WITH</h2>
-        <span class="title-line"></span>
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="shell about-grid">
+        <div class="about-visual reveal">
+          <div class="about-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="education-title"><span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</span><h3>B.Tech in<br>Computer<br><em>Engineering.</em></h3></div><div class="about-education"><div><strong>Dr. Babasaheb Ambedkar Technological University</strong><small>2023 — Expected 2027</small></div></div>
+        </div>
+        <div class="about-content reveal">
+          <div class="section-kicker"><span></span> A little about me</div>
+          <h2 id="about-heading">Creative thinking.<br><em>Practical engineering.</em></h2>
+          <p>I'm Aryan Mandhare, a full-stack developer who enjoys bringing ideas to life on the web — from refined user interfaces to robust backend systems.</p>
+          <p>My primary focus is the MERN stack, with experience in PHP and MySQL. I'm also exploring AI integrations, bringing intelligent features into products that solve real problems.</p>
+          <a class="button dark-button" href="JV_s_Resume_Template.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell skills" id="skills" aria-labelledby="skills-heading">
+      <div class="section-top reveal">
+        <div><div class="section-kicker"><span></span> My toolkit</div><h2 id="skills-heading">Built with the<br><em>right tools.</em></h2></div>
+        <p>Technologies I use to design, develop and deliver complete web applications.</p>
       </div>
       <div class="skills-grid">
-        <div class="skill-tile reveal reveal-delay-1"><i class="devicon-html5-plain"></i><p>HTML5</p></div>
-        <div class="skill-tile reveal reveal-delay-1"><i class="devicon-css3-plain"></i><p>CSS3</p></div>
-        <div class="skill-tile reveal reveal-delay-1"><i class="devicon-javascript-plain"></i><p>JavaScript</p></div>
-        <div class="skill-tile reveal reveal-delay-2"><i class="devicon-react-original"></i><p>React</p></div>
-        <div class="skill-tile reveal reveal-delay-2"><i class="devicon-nodejs-plain"></i><p>Node.js</p></div>
-        <div class="skill-tile reveal reveal-delay-2"><i class="devicon-express-original"></i><p>Express</p></div>
-        <div class="skill-tile reveal reveal-delay-3"><i class="devicon-mongodb-plain"></i><p>MongoDB</p></div>
-        <div class="skill-tile reveal reveal-delay-3"><i class="devicon-php-plain"></i><p>PHP</p></div>
-        <div class="skill-tile reveal reveal-delay-3"><i class="devicon-mysql-plain"></i><p>MySQL</p></div>
-        <div class="skill-tile reveal"><i class="devicon-python-plain"></i><p>Python</p></div>
-        <div class="skill-tile reveal"><i class="devicon-git-plain"></i><p>Git</p></div>
-        <div class="skill-tile reveal"><i class="devicon-java-plain"></i><p>Java</p></div>
-        <div class="skill-tile reveal"><i class="devicon-bootstrap-plain"></i><p>Bootstrap</p></div>
-        <div class="skill-tile reveal"><i class="devicon-c-plain"></i><p>C</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section class="projects" id="projects">
-    <div class="projects-inner">
-      <div class="section-header reveal">
-        <div class="section-tag">projects</div>
-        <h2 class="section-title">THINGS I'VE BUILT</h2>
-        <span class="title-line"></span>
-      </div>
-      <div class="project-grid">
-
-        
-
-        <div class="project-card reveal reveal-delay-2">
-          
-          <div class="card-img">
-            <img src="Screenshot 2026-03-22 010129.png" alt="Rewind AI" />
-            <div class="card-img-overlay"></div>
-            <div class="card-img-glitch"></div>
-            <div class="card-hover-link"><a href="https://github.com/your-username/rewind-ai" target="_blank">VIEW PROJECT →</a></div>
+        <article class="skill-card reveal"><div class="skill-heading"><span class="skill-symbol"><i class="fa-solid fa-code" aria-hidden="true"></i></span><h3>Frontend</h3></div>
+          <div class="skill-items">
+            <div><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML5</div><div><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS3</div><div><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</div><div><i class="devicon-react-original colored" aria-hidden="true"></i>React</div><div><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i>Bootstrap</div>
           </div>
-          <div class="card-body">
-            <div class="card-num">PROJECT // 04</div>
-            <h3>Rewind AI</h3>
-            <p>Full-stack AI video chat app — upload videos or paste links and ask intelligent questions using Whisper transcription and vector embeddings.</p>
-            <div class="tag-row">
-              <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Whisper</span><span class="tag">Python</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/your-username/rewind-ai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            </div>
+        </article>
+        <article class="skill-card reveal" style="--i:1"><div class="skill-heading"><span class="skill-symbol"><i class="fa-solid fa-server" aria-hidden="true"></i></span><h3>Backend</h3></div>
+          <div class="skill-items">
+            <div><i class="devicon-nodejs-plain colored" aria-hidden="true"></i>Node.js</div><div><i class="devicon-express-original" aria-hidden="true"></i>Express</div><div><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</div><div><i class="devicon-php-plain colored" aria-hidden="true"></i>PHP</div><div><i class="devicon-fastapi-plain colored" aria-hidden="true"></i>FastAPI</div>
+          </div>
+        </article>
+        <article class="skill-card reveal"><div class="skill-heading"><span class="skill-symbol"><i class="fa-solid fa-database" aria-hidden="true"></i></span><h3>Data &amp; AI</h3></div>
+          <div class="skill-items">
+            <div><i class="devicon-mongodb-plain colored" aria-hidden="true"></i>MongoDB</div><div><i class="devicon-mysql-plain colored" aria-hidden="true"></i>MySQL</div><div><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>LLM APIs</div><div><i class="fa-solid fa-image" aria-hidden="true"></i>OCR</div>
+          </div>
+        </article>
+        <article class="skill-card reveal" style="--i:1"><div class="skill-heading"><span class="skill-symbol"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><h3>Tools &amp; languages</h3></div>
+          <div class="skill-items">
+            <div><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</div><div><i class="devicon-github-original" aria-hidden="true"></i>GitHub</div><div><i class="devicon-java-plain colored" aria-hidden="true"></i>Java</div><div><i class="devicon-c-plain colored" aria-hidden="true"></i>C</div><div><i class="devicon-postman-plain colored" aria-hidden="true"></i>Postman</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-panel">
+        <div class="contact-copy reveal">
+          <div class="section-kicker"><span></span> Get in touch</div>
+          <h2 id="contact-heading">Let’s make<br>something <em>great.</em></h2>
+          <p>Have an opportunity, a collaboration, or an idea you'd like to discuss? I’d love to hear from you.</p>
+          <a class="email-link" href="mailto:aryanmandhare30@gmail.com">aryanmandhare30@gmail.com <span aria-hidden="true">↗</span></a>
+          <div class="contact-socials">
+            <a href="https://github.com/gituser-30" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/aryan-mandhare-207014380" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://wa.me/919561017209" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            <a href="https://www.instagram.com/mandhare3243" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
           </div>
         </div>
-
-        <div class="project-card reveal reveal-delay-2">
-          <div class="card-feat-badge">✦ NEW</div>
-          <div class="card-img">
-            <img src="project t.png" alt="AI Examiner" />
-            <div class="card-img-overlay"></div>
-            <div class="card-img-glitch"></div>
-            <div class="card-hover-link">
-              <a href="https://ai-paper-client.onrender.com/" target="_blank">
-                VIEW PROJECT →
-              </a>
-            </div>
+        <form id="contact-form" class="contact-form reveal">
+          <div class="field-row">
+            <label>Your name<input type="text" name="name" placeholder="John Doe" autocomplete="name" required maxlength="100"></label>
+            <label>Your email<input type="email" name="email" placeholder="john@example.com" autocomplete="email" required maxlength="254"></label>
           </div>
-          <div class="card-body">
-            <div class="card-num">PROJECT // 05</div>
-            <h3>EvalyzeAI</h3>
-            <p>
-              Developed a full-stack AI-powered exam system using MERN and FastAPI that leverages LLMs for question generation and answer evaluation. 
-              Integrated OCR for handwritten answer checking, Cloudinary for file handling, and Google OAuth for authentication. 
-              Implemented scalable architecture with API-based microservices and performance tracking dashboards.
-            </p>
-            <div class="tag-row">
-              <span class="tag">mongoDB</span>
-              <span class="tag">React.js + Three.js</span>
-              <span class="tag">Bootstrap</span>
-              <span class="tag">Express js</span>
-              <span class="tag">Long-Context Augmentation</span>
-              <span class="tag">Groq Api</span>
-              <span class="tag">Rest Api</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/gituser-30/ai-paper-checking-bot" target="_blank">
-                <i class="fab fa-github"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </div>  
-
-        <div class="project-card reveal reveal-delay-1">
-  <div class="card-feat-badge">✦ AI</div>
-
-  <div class="card-img">
-    <img src="new pr.png" alt="DocVerify AI" />
-    <div class="card-img-overlay"></div>
-    <div class="card-img-glitch"></div>
-
-    <div class="card-hover-link">
-      <a href="https://github.com/gituser-30/DocVerify-AI" target="_blank">
-        VIEW PROJECT →
-      </a>
-    </div>
-  </div>
-
-  <div class="card-body">
-    <div class="card-num">PROJECT // 06</div>
-
-    <h3>DocVerify AI</h3>
-
-    <p>
-      AI-powered document verification system that detects whether identity documents like Aadhaar or PAN are Genuine, Fake, or Suspicious using multimodal LLMs. 
-      Built with a secure, privacy-first architecture and Groq-powered ultra-fast inference for real-time forensic analysis.
-    </p>
-
-    <div class="tag-row">
-      <span class="tag">React</span>
-      <span class="tag">Node.js</span>
-      <span class="tag">Express</span>
-      <span class="tag">Multer</span>
-      <span class="tag">Sharp</span>
-      <span class="tag">Groq API</span>
-      <span class="tag">LLaMA Vision</span>
-      <span class="tag">AI</span>
-    </div>
-
-    <div class="card-links">
-      <a href="https://github.com/gituser-30/DocVerify-AI" target="_blank">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-    </div>
-  </div>
-</div>
-
-        <div class="project-card reveal reveal-delay-1">
-          <div class="card-img">
-            <img src="chatapp.png" alt="Real-Time Chat App" />
-            <div class="card-img-overlay"></div>
-            <div class="card-img-glitch"></div>
-            <div class="card-hover-link"><a href="https://github.com/gituser-30/Chatapplication" target="_blank">VIEW PROJECT →</a></div>
-          </div>
-          <div class="card-body">
-            <div class="card-num">PROJECT // 01</div>
-            <h3>Real-Time Chat Application</h3>
-            <p>Scalable chat app with live messaging, user auth, and Socket.IO for instant communication across multiple users.</p>
-            <div class="tag-row">
-              <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Socket.IO</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/gituser-30/Chatapplication" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal reveal-delay-2">
-          <div class="card-img">
-            <img src="Dbatu_scholar_hub.png" alt="DBATU Scholar Hub" />
-            <div class="card-img-overlay"></div>
-            <div class="card-img-glitch"></div>
-            <div class="card-hover-link"><a href="https://dbatuscholarhub.onrender.com/" target="_blank">VIEW LIVE →</a></div>
-          </div>
-          <div class="card-body">
-            <div class="card-num">PROJECT // 02</div>
-            <h3>DBATU Scholar Hub</h3>
-            <p>Role-based academic portal for notes, assignments and announcements with admin and student dashboards.</p>
-            <div class="tag-row">
-              <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Cloudinary</span>
-            </div>
-            <div class="card-links">
-              <a href="https://dbatuscholarhub.onrender.com/" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>
-              <a href="https://github.com/gituser-30/Resource-Allocator-project" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal reveal-delay-1">
-          <div class="card-img">
-            <img src="Ai_Virtual_Assistant.png" alt="AI Virtual Assistant" />
-            <div class="card-img-overlay"></div>
-            <div class="card-img-glitch"></div>
-            <div class="card-hover-link"><a href="https://github.com/gituser-30/Virtual-Assistant" target="_blank">VIEW PROJECT →</a></div>
-          </div>
-          <div class="card-body">
-            <div class="card-num">PROJECT // 03</div>
-            <h3>AI Virtual Assistant</h3>
-            <p>Voice-command AI assistant using speech recognition and integrated AI APIs for real-time intelligent responses.</p>
-            <div class="tag-row">
-              <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">AI APIs</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/gituser-30/Virtual-Assistant" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-inner">
-      <div class="section-header reveal">
-        <div class="section-tag">contact</div>
-        <h2 class="section-title">LET'S TALK</h2>
-        <span class="title-line"></span>
-      </div>
-      <p class="contact-sub reveal">// Have a project in mind or just want to connect? Ping me.</p>
-      <div class="contact-grid">
-        <form id="contact-form" class="cf reveal">
-          <div class="cf-row">
-            <input type="text" name="name" placeholder="Your Name" required />
-            <input type="email" name="email" placeholder="Your Email" required />
-          </div>
-          <textarea name="message" placeholder="Your Message" required></textarea>
-          <button type="submit">TRANSMIT MESSAGE →</button>
-          <p id="form-status"></p>
+          <label>Message<textarea name="message" rows="5" placeholder="Tell me about your idea…" required maxlength="5000"></textarea></label>
+          <button class="button primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          <p id="form-status" role="status" aria-live="polite"></p>
         </form>
-        <div class="social-col reveal reveal-delay-1">
-          <div class="social-label">// Connect via</div>
-          <div class="social-links">
-            <a href="https://wa.me/919561017209" target="_blank" class="s-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-            <a href="https://www.instagram.com/mandhare3243" target="_blank" class="s-link"><i class="fab fa-instagram"></i> Instagram</a>
-            <a href="https://www.linkedin.com/in/aryan-mandhare-207014380" target="_blank" class="s-link"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-          </div>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Footer -->
-  <footer>
-    Designed & built by <span>Aryan Mandhare</span> · 2025 · ALL SYSTEMS NOMINAL
+  <footer class="shell site-footer">
+    <a class="brand" href="#home" aria-label="Back to home"><span class="brand-mark">am<span>.</span></span></a>
+    <p>© <span id="year">2026</span> Aryan Mandhare. Designed &amp; built with care.</p>
+    <a class="back-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
   </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script>
-  // ── Three.js particle field ──────────────────────────────────────────────
-  const canvas = document.getElementById('bg-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 5;
-
-  // Particles
-  const count = 1800;
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    pos[i*3]   = (Math.random() - 0.5) * 30;
-    pos[i*3+1] = (Math.random() - 0.5) * 30;
-    pos[i*3+2] = (Math.random() - 0.5) * 20;
-    const r = Math.random();
-    if (r < 0.5) { colors[i*3] = 0; colors[i*3+1] = 0.96; colors[i*3+2] = 1; }
-    else if (r < 0.75) { colors[i*3] = 0.48; colors[i*3+1] = 0.18; colors[i*3+2] = 1; }
-    else { colors[i*3] = 1; colors[i*3+1] = 0.11; colors[i*3+2] = 0.47; }
-  }
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  const mat = new THREE.PointsMaterial({ size: 0.025, vertexColors: true, transparent: true, opacity: 0.7 });
-  const particles = new THREE.Points(geo, mat);
-  scene.add(particles);
-
-  // Grid lines
-  const gridGeo = new THREE.BufferGeometry();
-  const gridVerts = [];
-  for (let i = -20; i <= 20; i += 2) {
-    gridVerts.push(i, -12, -8, i, 12, -8);
-    gridVerts.push(-20, i, -8, 20, i, -8);
-  }
-  gridGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(gridVerts), 3));
-  const gridMat = new THREE.LineBasicMaterial({ color: 0x00f5ff, transparent: true, opacity: 0.03 });
-  scene.add(new THREE.LineSegments(gridGeo, gridMat));
-
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.3;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.3;
-  });
-
-  function animate() {
-    requestAnimationFrame(animate);
-    particles.rotation.y += 0.0006;
-    particles.rotation.x += 0.0002;
-    camera.position.x += (mouseX - camera.position.x) * 0.03;
-    camera.position.y += (-mouseY - camera.position.y) * 0.03;
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  // ── Custom cursor ────────────────────────────────────────────────────────
-  const cur = document.getElementById('cursor');
-  const trail = document.getElementById('cursorTrail');
-  let tx = 0, ty = 0;
-
-  document.addEventListener('mousemove', e => {
-    cur.style.left = e.clientX + 'px';
-    cur.style.top = e.clientY + 'px';
-    tx = e.clientX; ty = e.clientY;
-  });
-
-  setInterval(() => {
-    trail.style.left = tx + 'px';
-    trail.style.top = ty + 'px';
-  }, 80);
-
-  document.querySelectorAll('a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { cur.style.width = '20px'; cur.style.height = '20px'; cur.style.background = 'var(--neon3)'; });
-    el.addEventListener('mouseleave', () => { cur.style.width = '12px'; cur.style.height = '12px'; cur.style.background = 'var(--neon)'; });
-  });
-
-  // ── Navbar scroll ────────────────────────────────────────────────────────
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // ── Scroll reveal ────────────────────────────────────────────────────────
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
-
-  // ── Typing effect ────────────────────────────────────────────────────────
-  const phrases = ['MERN Developer', 'AI Integrator', 'Problem Solver', 'React Specialist'];
-  let pi = 0, ci = 0, del = false;
-  const typEl = document.getElementById('typing');
-  setInterval(() => {
-    const phrase = phrases[pi];
-    if (!del) {
-      typEl.textContent = phrase.slice(0, ++ci);
-      if (ci === phrase.length) { del = true; setTimeout(() => {}, 1200); }
-    } else {
-      typEl.textContent = phrase.slice(0, --ci);
-      if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; }
-    }
-  }, del ? 60 : 90);
-
-  // ── 3D card tilt ─────────────────────────────────────────────────────────
-  document.querySelectorAll('.project-card, .skill-tile, .info-tile').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      const cx = r.width / 2, cy = r.height / 2;
-      const rx = (y - cy) / cy * 8, ry = (cx - x) / cx * 8;
-      card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(10px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
-  // ── EmailJS contact form ─────────────────────────────────────────────────
-  // emailjs.init('YOUR_PUBLIC_KEY');
-  document.getElementById('contact-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    document.getElementById('form-status').textContent = 'Transmitting...';
-    setTimeout(() => {
-      document.getElementById('form-status').textContent = '✓ Message transmitted successfully!';
-      e.target.reset();
-    }, 1000);
-  });
-  </script>
 </body>
 </html>
